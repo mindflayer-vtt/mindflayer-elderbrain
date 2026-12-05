@@ -15,8 +15,8 @@ spec.loader.exec_module(builder)
 class DependencyBuilderTests(unittest.TestCase):
     def test_current_dependency_inputs_are_exact_and_browser_integrity_is_pinned(self):
         serial = builder.requirements(ROOT / 'config/defaults/serial-requirements.txt')
-        self.assertEqual(serial['esptool'], '4.9.0')
-        self.assertEqual(len(serial), 14)
+        self.assertEqual(serial['esptool'], '5.4.0')
+        self.assertEqual(len(serial), 22)
         borgmatic = builder.requirements(ROOT / 'config/defaults/borgmatic-requirements.txt')
         self.assertEqual(borgmatic['psutil'], '7.2.2')
         version, digest = builder.browser_package(ROOT / 'provisioning/graphics/package-lock.json')

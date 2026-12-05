@@ -1,16 +1,24 @@
-# Match the keypad's tool-esptoolpy 2.40900.250804 transport interface.
+# Host serial tooling; the keypad firmware build pins its own esptool transport.
 esptool==5.4.0
 # Transitive runtime set qualified on the Ubuntu 26.04 / Python 3.14 VM.
 argcomplete==3.8.0
 bitarray==3.12.4
-bitstring==4.4.0
+bitstring==5.0.0
 cffi==2.1.1
+click==8.5.1
 cryptography==50.0.2
 ecdsa==0.19.2
+esp-pylib==1.2.1
 intelhex==2.3.0
+markdown-it-py==4.3.0
+mdurl==0.1.2
 pycparser==3.12
+Pygments==2.21.0
 pyserial==3.5
 PyYAML==6.0.4
 reedsolo==1.7.0
+rich==15.0.0
+rich-click==1.9.9
 six==1.17.0
-tibs==2.0.1
+tibs==2.0.2
+websockets==17.4

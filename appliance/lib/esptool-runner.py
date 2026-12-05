@@ -11,11 +11,11 @@ def require_mac(expected):
     # rather than trusting a separate probe followed by reopening the port.
     for operation in ("chip_id", "flash_id", "read_flash", "write_flash"):
         original = getattr(esptool, operation)
-        def checked(esp, args, original=original):
-            actual = ":".join(f"{byte:02x}" for byte in esp.read_mac())
+        def checked(esp, *args, original=original, **kwargs):
+            actual = ":".join(f"{byte:02x}" for byte in esp.read_mac("BASE_MAC"))
             if actual != expected:
                 raise esptool.FatalError("Keypad MAC changed since initial inspection; refusing serial operation")
-            return original(esp, args)
+            return original(esp, *args, **kwargs)
         setattr(esptool, operation, checked)
 
 if __name__ == "__main__":

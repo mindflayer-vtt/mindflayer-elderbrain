@@ -14,7 +14,7 @@ for component in serial borgmatic; do
   "$dep_test/$component/bin/pip" install --no-index --no-deps --find-links "$dep_bundle/wheels" -r "$dep_inputs/$component-requirements.txt" --quiet
   "$dep_test/$component/bin/pip" check
 done
-"$dep_test/serial/bin/python" -c 'import esptool; assert esptool.__version__ == "4.9.0"; print("Offline esptool import passed")'
+"$dep_test/serial/bin/python" -c 'import esptool; assert esptool.__version__ == "5.4.0"; print("Offline esptool import passed")'
 "$dep_test/borgmatic/bin/borgmatic" --version
 mkdir "$dep_test/browser"
 npm install --offline --ignore-scripts --omit=dev --no-audit --no-fund --prefix "$dep_test/browser" "$dep_bundle/node/playwright-core-1.63.0.tgz"

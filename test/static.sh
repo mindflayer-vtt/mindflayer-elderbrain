@@ -44,7 +44,7 @@ grep -qF 'usbcore.quirks=1f75:0918:g' "$root/iso/boot/elderbrain-grub.cfg"
 grep -qF 'usb-storage.delay_use=5' "$root/iso/boot/elderbrain-grub.cfg"
 grep -q 'authorized-keys' "$root/iso/build.sh"
 image=$(sed -n 's/^MINDFLAYER_SERVER_IMAGE=//p' "$root/config/defaults/appliance.env")
-[[ $image == mindflayervtt/server:0.4.1@sha256:* ]]
+[[ $image == mindflayervtt/server:0.4.3@sha256:* ]]
 [[ $image != *:latest* ]]
 [[ $image =~ @sha256:[0-9a-f]{64}$ ]]
 [[ $(rg -l 'mindflayervtt/server(:|@)' "$root" --glob '!config/defaults/appliance.env' --glob '!docs/**' --glob '!test/static.sh' --glob '!test/test_server_image.py' --glob '!out/**' --glob '!cache/**' | wc -l) -eq 0 ]]

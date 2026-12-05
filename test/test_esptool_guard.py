@@ -15,14 +15,21 @@ class EsptoolGuardTests(unittest.TestCase):
         with patch.dict(sys.modules, {"esptool": esptool}):
             spec.loader.exec_module(module)
         module.require_mac("12:34:56:78:90:ab")
+        arguments = {
+            "chip_id": ((), {}),
+            "flash_id": ((), {}),
+            "read_flash": ((0, 4096), {"output": "backup.bin"}),
+            "write_flash": (([(0, b"image")],), {"flash_size": "keep"}),
+        }
         for name, original in originals.items():
-            wrong = SimpleNamespace(read_mac=lambda: (1, 2, 3, 4, 5, 6))
+            args, kwargs = arguments[name]
+            wrong = SimpleNamespace(read_mac=lambda kind: (1, 2, 3, 4, 5, 6))
             with self.assertRaisesRegex(RuntimeError, "MAC changed"):
-                getattr(esptool, name)(wrong, "arguments")
+                getattr(esptool, name)(wrong, *args, **kwargs)
             original.assert_not_called()
-            right = SimpleNamespace(read_mac=lambda: (0x12, 0x34, 0x56, 0x78, 0x90, 0xab))
-            getattr(esptool, name)(right, "arguments")
-            original.assert_called_once_with(right, "arguments")
+            right = SimpleNamespace(read_mac=lambda kind: (0x12, 0x34, 0x56, 0x78, 0x90, 0xab))
+            getattr(esptool, name)(right, *args, **kwargs)
+            original.assert_called_once_with(right, *args, **kwargs)
         with self.assertRaises(ValueError):
             module.require_mac("invalid")
 

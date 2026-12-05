@@ -150,7 +150,7 @@ async function check() {
   confirmUpdate.value = false;
   confirmDowntime.value = false;
   try {
-    result.value = await $fetch('/elderbrain/api/system/check', { method: 'POST', body: {}, retry: 0, timeout: 40000,
+    result.value = await $fetch<typeof result.value>('/elderbrain/api/system/check', { method: 'POST', body: {}, retry: 0, timeout: 40000,
       headers: { 'x-elderbrain-request': '1', 'x-csrf-token': session.value.csrf } });
   } catch { error.value = 'Release check failed. Check the configured release source and network connection, then retry.'; }
   finally { checking.value = false; }
