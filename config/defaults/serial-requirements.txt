@@ -6,7 +6,7 @@ bitarray==3.12.4
 bitstring==5.0.0
 cffi==2.1.1
 click==8.5.1
-cryptography==50.0.2
+cryptography==51.0.1
 ecdsa==0.19.2
 esp-pylib==1.2.1
 intelhex==2.3.0
