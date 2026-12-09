@@ -1,8 +1,8 @@
 # Host serial tooling; the keypad firmware build pins its own esptool transport.
-esptool==5.4.0
+esptool==5.7.0
 # Transitive runtime set qualified on the Ubuntu 26.04 / Python 3.14 VM.
 argcomplete==3.8.0
-bitarray==3.12.4
+bitarray==3.12.5
 bitstring==5.0.0
 cffi==2.1.1
 click==8.5.1
